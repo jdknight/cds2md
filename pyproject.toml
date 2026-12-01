@@ -43,5 +43,5 @@ cds2md = 'cds2md.__main__:main'
 
 [project.urls]
 Homepage = 'https://github.com/jdknight/cds2md'
-Download = 'https://pypi.python.org/pypi/cds2md'
+Download = 'https://pypi.python.org/project/cds2md'
 Source = 'https://github.com/jdknight/cds2md'
