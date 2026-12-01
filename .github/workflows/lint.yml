@@ -11,6 +11,7 @@ on:
       - '.github/workflows/lint.yml'
       - 'cds2md/**'
       - 'tests/**'
+      - '.esspdxignore'
       - '.pylintrc'
       - 'ruff.toml'
       - 'tox.ini'
@@ -21,6 +22,7 @@ on:
       - '.github/workflows/lint.yml'
       - 'cds2md/**'
       - 'tests/**'
+      - '.esspdxignore'
       - '.pylintrc'
       - 'ruff.toml'
       - 'tox.ini'
@@ -38,6 +40,7 @@ jobs:
             - { toxenv:   ruff }
             - { toxenv: pylint }
             - { toxenv:   mypy }
+            - { toxenv:   spdx }
 
     steps:
     - name: Checkout
