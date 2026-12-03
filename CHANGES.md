@@ -1,3 +1,14 @@
+## Development
+
+- Avoid adding empty text formatting for empty tag blocks
+- Avoid strong-styling description term tags with existing styling
+- Avoid wrapping long headers
+- Default MyST-tailored admonitions to use backticks
+- Improve support with images with fixed sizes
+- Improvements when handling task lists inside tables
+- Provide an option to generate references with `.md` extension
+- Provide an option to generate relative links with a `./` prefix
+
 ## 2026-11-27
 
 - Anchor support
