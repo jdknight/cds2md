@@ -215,6 +215,11 @@ cds2md
         help='force all tables to be generated as html-based tables',
     )
     parser.add_argument(
+        '--tweak-image-ignore-size',
+        action='store_true',
+        help='ignore image sizes for consideration to change markdown',
+    )
+    parser.add_argument(
         '--version',
         action='version',
         version='%(prog)s ' + cds2md_version,

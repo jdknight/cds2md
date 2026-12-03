@@ -37,7 +37,7 @@ class TestTranslatorAcMacroImage(Cds2mdTranslatorTestCase):
         body = self.translate(data, opts=opts, attachment2target=a2t)
 
         expected = cleandoc('''
-            <img href="example.png" alt="">
+            <img src="example.png">
         ''')
 
         self.assertEqual(expected, body)

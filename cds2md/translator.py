@@ -154,11 +154,22 @@ class Translator:
             self.append(f']({href})')
 
     def visit_ac_image(self, node: Tag) -> None:
+        attribs = {
+            'alt': cast('str', node.get('ac:alt', '')),
+        }
+
+        height = node.get('ac:height')
+        if height:
+            attribs['height'] = cast('str', height)
+
+        width = node.get('ac:width')
+        if width:
+            attribs['width'] = cast('str', width)
+
         attachment_url = node.find('ri:url', recursive=False)
         if attachment_url:
-            alt = cast('str', node.get('ac:alt', ''))
-            href = cast('str', attachment_url.get('ri:value', '#'))
-            self._build_image(href, alt)
+            attribs['src'] = cast('str', attachment_url.get('ri:value', '#'))
+            self._build_image(attribs)
             raise SkipNode
 
         attachment_node = node.find('ri:attachment', recursive=False)
@@ -189,16 +200,22 @@ class Translator:
             logger.warning(f'unexpected image with no mapped attachment: {key}')
             raise SkipNode
 
-        alt = cast('str', node.get('alt', ''))
-        resolved_ref = self._resolve_ref(attachment_ref)
-        self._build_image(resolved_ref, alt)
+        attribs['src'] = self._resolve_ref(attachment_ref)
+        self._build_image(attribs)
         raise SkipNode
 
-    def _build_image(self, href: str, alt: str) -> None:
-        if self.is_html_mode() or self.opts.tweak_html_images:
-            self.append(f'<img href="{href}" alt="{alt}">')
+    def _build_image(self, attribs: dict[str, str]) -> None:
+        has_size = not self.opts.tweak_image_ignore_size and \
+            ('height' in attribs or 'width' in attribs)
+
+        if self.is_html_mode() or self.opts.tweak_html_images or has_size:
+            if not attribs['alt']:
+                del attribs['alt']
+            tag_attribs = ' '.join(f'{k}="{v}"'
+                          for k, v in sorted(attribs.items()))
+            self.append(f'<img {tag_attribs}>')
         else:
-            self.append(f'![{alt}]({href})')
+            self.append(f'![{attribs["alt"]}]({attribs["src"]})')
 
     def visit_ac_inline_comment_marker(self, node: Tag) -> None:
         pass
@@ -926,7 +943,18 @@ class Translator:
         raise SkipNode
 
     def visit_img(self, node: Tag) -> None:
-        if self.is_html_mode() or self.opts.tweak_html_images:
+        has_size = False
+
+        if not self.opts.tweak_image_ignore_size:
+            height = node.get('height')
+            if height:
+                has_size = True
+
+            width = node.get('width')
+            if width:
+                has_size = True
+
+        if self.is_html_mode() or self.opts.tweak_html_images or has_size:
             self.append(f'{node}')
         else:
             src = node.get('src', '')
