@@ -1361,7 +1361,15 @@ class Translator:
         logger.debug(f'(ref) {page_slug.as_posix()} -> '
                      f'{target_path.as_posix()} : {ref.as_posix()}')
 
-        return ref.as_posix()
+        final_ref = ref.as_posix()
+
+        # select wiki engines may require a "./" hint for relative references
+        # (e.g. GitLab Wiki)
+        if self.opts.tweak_reference_relative_hint:
+            final_ref = f'./{final_ref}'
+
+        return final_ref
+
 
     def _process_anchor(self, node: Tag) -> None:
         anchor_id = None

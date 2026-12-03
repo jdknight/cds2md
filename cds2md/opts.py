@@ -220,6 +220,11 @@ cds2md
         help='ignore image sizes for consideration to change markdown',
     )
     parser.add_argument(
+        '--tweak-reference-relative-hint',
+        action='store_true',
+        help='explicitly add a ./ prefix for relative references',
+    )
+    parser.add_argument(
         '--version',
         action='version',
         version='%(prog)s ' + cds2md_version,
