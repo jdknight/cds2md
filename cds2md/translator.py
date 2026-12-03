@@ -1088,6 +1088,20 @@ class Translator:
         self.append('</sup>')
 
     def visit_table(self, node: Tag) -> None:
+        # special handling -- single task list
+        #
+        # Confluence pages may wrap a task list with table. If a table is
+        # only containing a task list, we do not need to wrap the list in
+        # such a table. Instead, we will jump walking to the task list to
+        # process that node set, and skip process any table-related tags.
+        if len(node.find_all('tr')) == 1 or len(node.find_all('td')) == 1:
+            tr_node = node.find('td')
+            assert tr_node
+            task_list_node = tr_node.find('ac:task-list')
+            if task_list_node:
+                self.walk(task_list_node)
+                raise SkipNode
+
         html_mode = self.opts.tweak_html_tables
 
         # if we are already in an html table, continue this table as an html
@@ -1113,6 +1127,7 @@ class Translator:
         # force an html format if:
         if node.find([
                 # we have any lists
+                'ac:task-list',
                 'li',
                 # we have a nested table
                 'table',
