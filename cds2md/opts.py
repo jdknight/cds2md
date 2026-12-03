@@ -220,6 +220,11 @@ cds2md
         help='ignore image sizes for consideration to change markdown',
     )
     parser.add_argument(
+        '--tweak-reference-extensionless',
+        action='store_true',
+        help='avoid adding the .md extension in references',
+    )
+    parser.add_argument(
         '--tweak-reference-relative-hint',
         action='store_true',
         help='explicitly add a ./ prefix for relative references',

@@ -128,6 +128,14 @@ def convert(env: Environment, opts: Namespace) -> bool:
 
         root_path = page_path.relative_to(opts.output)
         page_full_slug = root_path.as_posix()
+
+        # If directly placing wiki content on a site and not using a
+        # documentation generator, select wiki engines (e.g GitLab Wiki) may
+        # treat .md suffixed entries are raw links to markdown pages over a
+        # link to the page. Provide a hint to allow stripping the extension.
+        if opts.tweak_reference_extensionless:
+            page_full_slug = page_full_slug.removesuffix('.md')
+
         title2target[page_cache.title] = page_full_slug
 
         for attachment_cache in page_cache.attachments:
