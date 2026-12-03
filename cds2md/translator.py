@@ -734,7 +734,8 @@ class Translator:
         if self.is_html_mode():
             self.append('<code>')
         else:
-            self.append(f'`{node.text}`')
+            if node.text:
+                self.append(f'`{node.text}`')
             raise SkipNode
 
     def depart_code(self, node: Tag) -> None:
@@ -812,13 +813,13 @@ class Translator:
     def visit_em(self, node: Tag) -> None:
         if self.is_html_mode():
             self.append('<em>')
-        else:
+        elif node.text.strip():
             self.append('*')
 
     def depart_em(self, node: Tag) -> None:
         if self.is_html_mode():
             self.append('</em>')
-        else:
+        elif node.text.strip():
             self.append('*')
 
     def visit_h1(self, node: Tag) -> None:
@@ -1040,13 +1041,13 @@ class Translator:
     def visit_s(self, node: Tag) -> None:
         if self.is_html_mode():
             self.append('<s>')
-        else:
+        elif node.text.strip():
             self.append('~~')
 
     def depart_s(self, node: Tag) -> None:
         if self.is_html_mode():
             self.append('</s>')
-        else:
+        elif node.text.strip():
             self.append('~~')
 
     def visit_span(self, node: Tag) -> None:
@@ -1062,13 +1063,13 @@ class Translator:
     def visit_strong(self, node: Tag) -> None:
         if self.is_html_mode():
             self.append('<strong>')
-        else:
+        elif node.text.strip():
             self.append('**')
 
     def depart_strong(self, node: Tag) -> None:
         if self.is_html_mode():
             self.append('</strong>')
-        else:
+        elif node.text.strip():
             self.append('**')
 
     visit_b = visit_strong
