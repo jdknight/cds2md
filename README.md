@@ -95,6 +95,12 @@ options:
                         anchor formatting to use (default: default)
   --tweak-html-images   force all images to be generated as html-based images
   --tweak-html-tables   force all tables to be generated as html-based tables
+  --tweak-image-ignore-size
+                        ignore image sizes for consideration to change markdown
+  --tweak-reference-extensionless
+                        avoid adding the .md extension in references
+  --tweak-reference-relative-hint
+                        explicitly add a ./ prefix for relative references
   --version             show program's version number and exit
   --wrap WRAP           hint to the number of characters to wrap to
 ```
