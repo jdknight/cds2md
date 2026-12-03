@@ -146,9 +146,9 @@ class TestTranslatorAcMacroInfo(Cds2mdTranslatorTestCase):
         body = self.translate(data, opts=opts)
 
         expected = cleandoc('''
-            :::{note}
+            ```{note}
             macro-content
-            :::
+            ```
         ''')
 
         self.assertEqual(expected, body)
@@ -163,11 +163,11 @@ class TestTranslatorAcMacroInfo(Cds2mdTranslatorTestCase):
         body = self.translate(data, opts=opts)
 
         expected = cleandoc('''
-            :::{note}
+            ```{note}
             **macro-title**
 
             macro-content
-            :::
+            ```
         ''')
 
         self.assertEqual(expected, body)

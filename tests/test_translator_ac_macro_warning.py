@@ -146,9 +146,9 @@ class TestTranslatorAcMacroWarning(Cds2mdTranslatorTestCase):
         body = self.translate(data, opts=opts)
 
         expected = cleandoc('''
-            :::{caution}
+            ```{caution}
             macro-content
-            :::
+            ```
         ''')
 
         self.assertEqual(expected, body)
@@ -163,11 +163,11 @@ class TestTranslatorAcMacroWarning(Cds2mdTranslatorTestCase):
         body = self.translate(data, opts=opts)
 
         expected = cleandoc('''
-            :::{caution}
+            ```{caution}
             **macro-title**
 
             macro-content
-            :::
+            ```
         ''')
 
         self.assertEqual(expected, body)

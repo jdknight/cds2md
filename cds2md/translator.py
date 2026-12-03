@@ -388,7 +388,7 @@ class Translator:
                             case AdmonitionType.GITHUB | AdmonitionType.GITLAB:
                                 self.append('> [!NOTE]')
                             case AdmonitionType.MYST:
-                                self.append(':::{note}')
+                                self.append('```{note}')
                     case 'note':
                         match self.admonition_type:
                             case AdmonitionType.DOCUSAURUS:
@@ -396,7 +396,7 @@ class Translator:
                             case AdmonitionType.GITHUB | AdmonitionType.GITLAB:
                                 self.append('> [!WARNING]')
                             case AdmonitionType.MYST:
-                                self.append(':::{warning}')
+                                self.append('```{warning}')
                     case 'tip':
                         match self.admonition_type:
                             case AdmonitionType.DOCUSAURUS:
@@ -404,7 +404,7 @@ class Translator:
                             case AdmonitionType.GITHUB | AdmonitionType.GITLAB:
                                 self.append('> [!TIP]')
                             case AdmonitionType.MYST:
-                                self.append(':::{tip}')
+                                self.append('```{tip}')
                     case 'warning':
                         match self.admonition_type:
                             case AdmonitionType.DOCUSAURUS:
@@ -412,7 +412,7 @@ class Translator:
                             case AdmonitionType.GITHUB | AdmonitionType.GITLAB:
                                 self.append('> [!CAUTION]')
                             case AdmonitionType.MYST:
-                                self.append(':::{caution}')
+                                self.append('```{caution}')
 
                 # track if this type of admonition will be prefixed with ">"
                 is_admonition_prefixed = False
@@ -618,8 +618,12 @@ class Translator:
                 self.output[-1] = self.output[-1].rstrip('\n')
 
                 match self.admonition_type:
-                    case AdmonitionType.DOCUSAURUS | AdmonitionType.MYST:
+                    case AdmonitionType.DOCUSAURUS:
                         self.append(':::')
+                        self.newline(count=2)
+
+                    case AdmonitionType.MYST:
+                        self.append('```')
                         self.newline(count=2)
 
                 was_admonition_prefixed = self.admonition_prefix_context.pop()
