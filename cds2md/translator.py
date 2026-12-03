@@ -51,6 +51,7 @@ class Translator:
         self.title = title
         self.title2target = ctx.title2target
         self.userid2name = ctx.userid2name
+        self.wrap_context = [True]
 
     def walk(self, node: PageElement) -> None:
         if isinstance(node, Tag):
@@ -95,6 +96,10 @@ class Translator:
 
         # reduce the wrap if we are indenting any text contents
         wrap = max(self.opts.wrap - self.indent_offset[-1], 0)
+
+        # always disable wrap if context does not support it
+        if not self.wrap_context[-1]:
+            wrap = 0
 
         # check if we are configured to wrap content
         if wrap > 0:
@@ -799,7 +804,7 @@ class Translator:
             self.append('*')
 
     def visit_h1(self, node: Tag) -> None:
-        self._process_header_anchors(node)
+        self._visit_header(node)
 
         if self.is_html_mode():
             self.append('<h1>')
@@ -812,8 +817,10 @@ class Translator:
         else:
             self.newline(count=2)
 
+        self._depart_header(node)
+
     def visit_h2(self, node: Tag) -> None:
-        self._process_header_anchors(node)
+        self._visit_header(node)
 
         if self.is_html_mode():
             self.append('<h2>')
@@ -826,8 +833,10 @@ class Translator:
         else:
             self.newline(count=2)
 
+        self._depart_header(node)
+
     def visit_h3(self, node: Tag) -> None:
-        self._process_header_anchors(node)
+        self._visit_header(node)
 
         if self.is_html_mode():
             self.append('<h3>')
@@ -840,8 +849,10 @@ class Translator:
         else:
             self.newline(count=2)
 
+        self._depart_header(node)
+
     def visit_h4(self, node: Tag) -> None:
-        self._process_header_anchors(node)
+        self._visit_header(node)
 
         if self.is_html_mode():
             self.append('<h4>')
@@ -854,8 +865,10 @@ class Translator:
         else:
             self.newline(count=2)
 
+        self._depart_header(node)
+
     def visit_h5(self, node: Tag) -> None:
-        self._process_header_anchors(node)
+        self._visit_header(node)
 
         if self.is_html_mode():
             self.append('<h5>')
@@ -868,8 +881,10 @@ class Translator:
         else:
             self.newline(count=2)
 
+        self._depart_header(node)
+
     def visit_h6(self, node: Tag) -> None:
-        self._process_header_anchors(node)
+        self._visit_header(node)
 
         if self.is_html_mode():
             self.append('<h6>')
@@ -882,7 +897,9 @@ class Translator:
         else:
             self.newline(count=2)
 
-    def _process_header_anchors(self, node: Tag) -> None:
+        self._depart_header(node)
+
+    def _visit_header(self, node: Tag) -> None:
         # find all anchors residing in the headers
         for o in node.find_all('ac:structured-macro', {'ac:name': 'anchor'}):
             self._process_anchor(o)
@@ -890,6 +907,11 @@ class Translator:
 
         if not self.is_html_mode() and not self.last_ends_with_nl():
             self.newline()
+
+        self.wrap_context.append(False)
+
+    def _depart_header(self, node: Tag) -> None:
+        self.wrap_context.pop()
 
     def visit_hr(self, node: Tag) -> None:
         if self.is_html_mode():

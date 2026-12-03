@@ -9,3 +9,5 @@
 <h5>heading 5</h5>
 
 <h6>heading 6</h6>
+
+<h1>this is a very long header to validate that header content should not be automatically wrapped in a markdown context</h1>

@@ -25,6 +25,8 @@ class TestTranslatorHeadings(Cds2mdTranslatorTestCase):
             ##### heading 5
 
             ###### heading 6
-        ''')
+
+            # this is a very long header to validate that header content should not be automatically wrapped in a markdown context
+        ''')  # noqa: E501
 
         self.assertEqual(expected, body)
