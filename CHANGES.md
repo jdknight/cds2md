@@ -1,4 +1,4 @@
-## Development
+## 2026-12-03
 
 - Avoid adding empty text formatting for empty tag blocks
 - Avoid strong-styling description term tags with existing styling
