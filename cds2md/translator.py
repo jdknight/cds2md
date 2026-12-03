@@ -777,14 +777,15 @@ class Translator:
     def visit_dt(self, node: Tag) -> None:
         if self.is_html_mode():
             self.append('<dt>')
-        else:
+        elif not node.find('strong'):
             self.append('**')
 
     def depart_dt(self, node: Tag) -> None:
         if self.is_html_mode():
             self.append('</dt>')
         else:
-            self.append('**')
+            if not node.find('strong'):
+                self.append('**')
             self.newline(count=2)
 
     def visit_li(self, node: Tag) -> None:
