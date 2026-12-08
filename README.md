@@ -89,10 +89,10 @@ options:
   --sphinx-toctree      enable sphinx toctree generation
   --timeout TIMEOUT     timeout for connection REST requests to Confluence
   --tweak-admonition-type {default,docusaurus,github,gitlab,myst,plain}
-                        admonition formatting to use (default: default)
+                        admonition formatting to use
   --tweak-anchor-all    force add all anchor entries
   --tweak-anchor-type {default,html,myst}
-                        anchor formatting to use (default: default)
+                        anchor formatting to use
   --tweak-html-images   force all images to be generated as html-based images
   --tweak-html-tables   force all tables to be generated as html-based tables
   --tweak-image-ignore-size
@@ -101,6 +101,8 @@ options:
                         avoid adding the .md extension in references
   --tweak-reference-relative-hint
                         explicitly add a ./ prefix for relative references
+  --tweak-title-type {default,gitlab}
+                        page title type to use
   --version             show program's version number and exit
   --wrap WRAP           hint to the number of characters to wrap to
 ```
