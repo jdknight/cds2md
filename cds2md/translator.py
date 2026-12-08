@@ -1353,7 +1353,7 @@ class Translator:
         raise SkipNode
 
     def _visit_list(self, node: Tag) -> None:
-        html_mode = False
+        html_mode = self.is_html_mode()
 
         # if we any code macros, force using html format
         if node.find('ac:structured-macro', {'ac:name': 'code'}):
