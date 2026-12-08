@@ -1,3 +1,10 @@
+## Development
+
+- Default lists in an HTML mode if a code macro is nested inside
+- Default tables in an HTML mode if a code macro is nested inside
+- Support HTML content for code blocks nested in HTML content
+- Support generating GitLab Wiki style title metadata hints
+
 ## 2026-12-03
 
 - Avoid adding empty text formatting for empty tag blocks
