@@ -1140,6 +1140,10 @@ class Translator:
         if node.find('ac:structured-macro', {'ac:name': 'anchor'}):
             html_mode = True
 
+        # if we any code macros, force using html format
+        if node.find('ac:structured-macro', {'ac:name': 'code'}):
+            html_mode = True
+
         # force an html format if:
         if node.find([
                 # we have any lists
