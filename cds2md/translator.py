@@ -390,7 +390,19 @@ class Translator:
                 if code_data_node:
                     code_data = code_data_node.text
 
-                self.append(f'```{code_language}\n{code_data}\n```\n\n')
+                if self.is_html_mode():
+                    self.append('<pre>')
+                else:
+                    self.append(f'```{code_language}')
+                self.newline()
+                self.append(f'{code_data}')
+                self.newline()
+                if self.is_html_mode():
+                    self.append('</pre>')
+                else:
+                    self.append('```')
+                    self.newline(count=2)
+
                 raise SkipNode
 
             case 'info' | 'note' | 'tip' | 'warning':
