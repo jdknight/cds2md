@@ -1,4 +1,4 @@
-## Development
+## 2026-12-07
 
 - Default lists in an HTML mode if a code macro is nested inside
 - Default tables in an HTML mode if a code macro is nested inside
