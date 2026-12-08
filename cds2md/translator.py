@@ -1370,7 +1370,6 @@ class Translator:
 
         return final_ref
 
-
     def _process_anchor(self, node: Tag) -> None:
         anchor_id = None
         parameter_node = node.find('ac:parameter')
