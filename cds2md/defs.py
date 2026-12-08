@@ -34,3 +34,8 @@ class AnchorType(StrEnum):
     DEFAULT = 'default'
     HTML = 'html'
     MYST  = 'myst'
+
+
+class TitleType(StrEnum):
+    DEFAULT = 'default'
+    GITLAB = 'gitlab'

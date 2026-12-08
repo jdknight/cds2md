@@ -11,6 +11,7 @@ from cds2md.defs import AdmonitionType
 from cds2md.defs import AnchorType
 from cds2md.defs import CACHE_DIRNAME
 from cds2md.defs import CFG_NAME
+from cds2md.defs import TitleType
 from cds2md.env import Environment
 from cds2md.logger import logger
 from cds2md.logger import logger_handler
@@ -228,6 +229,12 @@ cds2md
         '--tweak-reference-relative-hint',
         action='store_true',
         help='explicitly add a ./ prefix for relative references',
+    )
+    parser.add_argument(
+        '--tweak-title-type',
+        choices=[tt.value for tt in TitleType],
+        default=TitleType.DEFAULT,
+        help='page title type to use',
     )
     parser.add_argument(
         '--version',

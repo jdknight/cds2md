@@ -3,6 +3,7 @@
 
 from argparse import Namespace
 from cds2md.defs import AdmonitionType
+from cds2md.defs import TitleType
 from cds2md.opts import DEFAULT_CONNECTION_TIMEOUT
 from cds2md.opts import DEFAULT_WRAP
 from cds2md.opts import process_options
@@ -430,6 +431,16 @@ class TestOptions(Cds2mdTestCase):
         self.args['--tweak-html-tables'] = None
         opts = self._process_options()
         self.assertTrue(opts.tweak_html_tables)
+
+    def test_opts_tweak_title_type_default(self) -> None:
+        self.args['--tweak-title-type'] = 'default'
+        opts = self._process_options()
+        self.assertEqual(opts.tweak_title_type, TitleType.DEFAULT)
+
+    def test_opts_tweak_title_type_gitlab(self) -> None:
+        self.args['--tweak-title-type'] = 'gitlab'
+        opts = self._process_options()
+        self.assertEqual(opts.tweak_title_type, TitleType.GITLAB)
 
     def test_opts_timeout_invalid_int_env(self) -> None:
         os.environ['CDS2MD_TIMEOUT'] = 'invalid'

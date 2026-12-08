@@ -5,6 +5,7 @@ from argparse import Namespace
 from bs4 import BeautifulSoup
 from cds2md.cache import cache_key
 from cds2md.defs import CACHE_DB
+from cds2md.defs import TitleType
 from cds2md.env import Environment
 from cds2md.logger import logger
 from cds2md.translator import TranslatorContext
@@ -231,8 +232,13 @@ def convert(env: Environment, opts: Namespace) -> bool:
         translator.walk(soup)
 
         # prepare a document's initial page title
+        match opts.tweak_title_type:
+            case TitleType.GITLAB:
+                final_body = f'---\ntitle: {page_cache.title}\n---\n\n'
+            case _:
+                final_body = f'# {page_cache.title}\n\n'
+
         title_slug = slugify(page_cache.title)
-        final_body = f'# {page_cache.title}\n\n'
         if page_cache.id in toctree_refs:
             final_body += '```{toctree}\n'
             final_body += ':maxdepth: 1\n'
