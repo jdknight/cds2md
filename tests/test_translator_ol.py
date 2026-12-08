@@ -13,7 +13,7 @@ class TestTranslatorOl(Cds2mdTranslatorTestCase):
         body = self.translate(data)
 
         expected = '''\
-<ol><li>one</li><li> two <pre>
+<ol><li>one</li><li>two <pre>
 this
     is
         an
