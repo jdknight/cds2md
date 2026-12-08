@@ -191,7 +191,7 @@ cds2md
         '--tweak-admonition-type',
         choices=[at.value for at in AdmonitionType],
         default=AdmonitionType.DEFAULT,
-        help='admonition formatting to use (default: %(default)s)',
+        help='admonition formatting to use',
     )
     parser.add_argument(
         '--tweak-anchor-all',
@@ -202,7 +202,7 @@ cds2md
         '--tweak-anchor-type',
         choices=[at.value for at in AnchorType],
         default=AnchorType.DEFAULT,
-        help='anchor formatting to use (default: %(default)s)',
+        help='anchor formatting to use',
     )
     parser.add_argument(
         '--tweak-html-images',
