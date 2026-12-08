@@ -977,6 +977,8 @@ class Translator:
         raise SkipNode
 
     def visit_ol(self, node: Tag) -> None:
+        self._visit_list(node)
+
         if self.is_html_mode():
             self.append('<ol>')
         else:
@@ -990,6 +992,8 @@ class Translator:
             self.indent_context.pop()
             self.indent_offset.pop()
             self.newline()
+
+        self._depart_list(node)
 
     def visit_p(self, node: Tag) -> None:
         if self.is_html_mode():
@@ -1295,6 +1299,8 @@ class Translator:
         self.append('</u>')
 
     def visit_ul(self, node: Tag) -> None:
+        self._visit_list(node)
+
         if self.is_html_mode():
             self.append('<ul>')
         else:
@@ -1308,6 +1314,8 @@ class Translator:
             self.indent_context.pop()
             self.indent_offset.pop()
             self.newline()
+
+        self._depart_list(node)
 
     def unknown_visit(self, node: Tag) -> None:
         name = self._tag_name(node)
@@ -1339,6 +1347,18 @@ class Translator:
         """
 
         raise SkipNode
+
+    def _visit_list(self, node: Tag) -> None:
+        html_mode = False
+
+        # if we any code macros, force using html format
+        if node.find('ac:structured-macro', {'ac:name': 'code'}):
+            html_mode = True
+
+        self.html_mode_context.append(html_mode)
+
+    def _depart_list(self, node: Tag) -> None:
+        self.html_mode_context.pop()
 
     def _add_title_entry(self, node: Tag, *, newlines: bool = True) -> None:
         title_node = node.find('ac:parameter', {'ac:name': 'title'})

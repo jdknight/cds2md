@@ -6,6 +6,23 @@ from tests import Cds2mdTranslatorTestCase
 
 
 class TestTranslatorUl(Cds2mdTranslatorTestCase):
+    def test_translator_ul_code_block(self) -> None:
+        file = DATA_FOLDER / 'ul-with-code.storage'
+        data = file.read_text()
+
+        body = self.translate(data)
+
+        expected = '''\
+<ul><li>one</li><li>two <pre>
+this
+    is
+        an
+pre
+        example
+</pre></li></ul>'''
+
+        self.assertEqual(expected, body)
+
     def test_translator_ul(self) -> None:
         file = DATA_FOLDER / 'ul.storage'
         data = file.read_text()

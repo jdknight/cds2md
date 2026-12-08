@@ -6,7 +6,24 @@ from tests import Cds2mdTranslatorTestCase
 
 
 class TestTranslatorOl(Cds2mdTranslatorTestCase):
-    def test_translator_ol(self) -> None:
+    def test_translator_ol_code_block(self) -> None:
+        file = DATA_FOLDER / 'ol-with-code.storage'
+        data = file.read_text()
+
+        body = self.translate(data)
+
+        expected = '''\
+<ol><li>one</li><li> two <pre>
+this
+    is
+        an
+pre
+        example
+</pre></li></ol>'''
+
+        self.assertEqual(expected, body)
+
+    def test_translator_ol_default(self) -> None:
         file = DATA_FOLDER / 'ol.storage'
         data = file.read_text()
 
